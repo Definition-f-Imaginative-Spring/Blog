@@ -1,0 +1,65 @@
+# 应用配置
+app:
+  name: "Spring-Blog"
+  version: "1.0.0"
+  mode: "debug"  # debug 或 release
+  port: 8090
+  base_url: "http://localhost:8090"  # 应用基础URL，用于生成头像等资源链接
+  cert_file: ""   # SSL证书文件路径（可选）
+  key_file: ""    # SSL私钥文件路径（可选）
+
+# 数据库配置
+database:
+  mysql:
+    host: "localhost"
+    port: 3306
+    username: "root"
+    password: "your_password"
+    database: "Zblog"
+    max_idle_conns: 10
+    max_open_conns: 100
+  redis:
+    host: "localhost"
+    port: 6379
+    password: "your_password"
+    db: 5
+    pool_size: 10
+
+# JWT 配置
+jwt:
+  secret: "your-jwt-secret-key-change-this-in-production"
+  expire_hours: 24
+  refresh_hours: 168
+
+# 日志配置
+log:
+  level: "debug"  # debug, info, warn, error
+  filename: "logs/app.log"
+  max_size: 100    # MB
+  max_backups: 3   # 保留旧文件的最大个数
+  max_age: 28      # 保留旧文件的最大天数
+  compress: true   # 是否压缩
+
+# CORS 配置
+cors:
+  enabled: true
+  allow_origins:
+    - "*"
+    - ""
+  allow_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "OPTIONS"
+  allow_headers:
+    - "Origin"
+    - "Content-Type"
+    - "Authorization"
+
+# 邮箱配置
+email:
+  host: "smtp.qq.com"
+  port: 465
+  username: "your-email@qq.com"
+  password: "your-email-password"
